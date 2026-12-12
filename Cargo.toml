@@ -10,6 +10,9 @@ crate-type = ["cdylib"]
 
 [dependencies]
 cliamp-plugin = { path = "sdk" }
+# sin, exp and the like come from libm, so the frames are the same on every
+# CPU and in the Wasm build.
+libm = "0.2"
 
 [profile.release]
 lto = true
