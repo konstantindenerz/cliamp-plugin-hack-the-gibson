@@ -1,0 +1,8 @@
+{
+  "abi": 1,
+  "id": "hack-the-gibson",
+  "name": "Hack the Gibson",
+  "version": "1.0.0",
+  "description": "Flight through a city of glass towers",
+  "visualizer": true
+}
