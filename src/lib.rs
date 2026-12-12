@@ -2,6 +2,8 @@
 //! in Hackers (1995). Everything is drawn with Braille dots. The glass is a
 //! background tint, or a dot pattern when the colors can't be shaded. Kick,
 //! snare and hi-hat each trigger their own effect.
+mod theme;
+
 use cliamp_plugin::{Frame, Reply, Value, plugin};
 
 fn handle(_: &str, _: &Value) -> Reply {
