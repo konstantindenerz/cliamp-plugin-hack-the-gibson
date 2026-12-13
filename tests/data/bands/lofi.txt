@@ -1,6 +1,6 @@
 # lofi: muffled, soft drums, swung hats
 # The bands that cliamp gives a plugin, one line per tick of 50 ms.
-# Recorded by test/probe; do not edit.
+# Recorded by probe; do not edit.
 bpm 75
 kicks 0.000 1.600 2.200 3.200 4.800 5.400 6.400 8.000 8.600 9.600 11.200 11.800 12.800 14.400 15.000 16.000 17.600 18.200 19.200 20.800 21.400 22.400 24.000 24.600 25.600 27.200 27.800
 snares 0.800 2.400 4.000 5.600 7.200 8.800 10.400 12.000 13.600 15.200 16.800 18.400 20.000 21.600 23.200 24.800 26.400 28.000

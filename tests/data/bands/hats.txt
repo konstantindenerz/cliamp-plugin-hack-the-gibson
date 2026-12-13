@@ -1,6 +1,6 @@
 # hats only
 # The bands that cliamp gives a plugin, one line per tick of 50 ms.
-# Recorded by test/probe; do not edit.
+# Recorded by probe; do not edit.
 bpm 120
 kicks
 snares
