@@ -1,0 +1,23 @@
+{
+  "intro": "A flight through a city of glass towers. All settings are optional.",
+  "fields": {
+    "theme": {
+      "default": "hackers",
+      "choices": ["hackers", "mechanoonna", "tokyo-night", "catppuccin", "gruvbox", "kode", "terminal"],
+      "help": "terminal uses the colors of your terminal palette, without shades."
+    },
+    "theme_key": {
+      "default": "ctrl+t",
+      "help": "ctrl+t, alt+g and so on. off for none."
+    },
+    "speed": {
+      "default": "1",
+      "help": "0.5 is half, 2 is double. 0.25 to 2."
+    },
+    "pulse": {
+      "default": "1",
+      "help": "0 is off, 2 is double. 0 to 2."
+    }
+  },
+  "next": "Press v in the player until you get to Hack the Gibson."
+}
