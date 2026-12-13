@@ -54,7 +54,7 @@ const PULSE_WIDTH: f64 = 0.05; // between two of its three lines
 const PULSE_SHINE: f64 = 0.35; // half the width of its shine
 
 // Braille bit of each dot in a cell, row by row.
-const DOT: [u8; 8] = [1, 8, 2, 16, 4, 32, 64, 128];
+pub const DOT: [u8; 8] = [1, 8, 2, 16, 4, 32, 64, 128];
 
 // Dot patterns for dotted glass, two per level from thin to dense. The two
 // alternate from cell to cell so the dots don't line up.

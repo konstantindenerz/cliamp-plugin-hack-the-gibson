@@ -9,7 +9,7 @@ const LOUD_GAIN: f64 = 0.4;
 const DROP_BOOST: f64 = 0.6; // share of speed a drop adds
 
 // Between two turns: at least this many seconds and blocks.
-const TURN_GAP: f64 = 2.5;
+pub const TURN_GAP: f64 = 2.5;
 const TURN_BLOCKS: i64 = 2;
 
 // The tempo is read every TEMPO_EVERY ticks. Hi-hats count half in the flux,

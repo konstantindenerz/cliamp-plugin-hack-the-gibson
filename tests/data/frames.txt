@@ -1,0 +1,16 @@
+breaks 13x3: 087af1236406f407
+breaks 40x1: bb9cd4d4309f848b
+breaks 76x7: 3141084f4da60be9
+breaks 140x40: 2b38aa9c6349afba
+drop 13x3: 249d7933d7d2e03a
+drop 40x1: 1c1503cd0d15bf48
+drop 76x7: 4103ecd02d2a9ff0
+drop 140x40: bd0c02ab3a40971d
+music 13x3: a50b078961648697
+music 40x1: 9434019cbdfeadf3
+music 76x7: 9941c0389a7fad9a
+music 140x40: 475667fda94eb1de
+silence 13x3: f16f676dd4d69269
+silence 40x1: 06b11eca0e9282f5
+silence 76x7: 755ad4ff67c2210a
+silence 140x40: 444e33d986b35207
