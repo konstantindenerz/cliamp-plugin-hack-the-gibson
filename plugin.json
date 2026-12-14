@@ -1,0 +1,17 @@
+{
+  "abi": 1,
+  "id": "hack-the-gibson",
+  "name": "Hack the Gibson",
+  "version": "1.0.0",
+  "description": "Flight through a city of glass towers",
+  "permissions": ["keymap"],
+  "visualizer": true,
+  "events": ["app.start", "playback.state"],
+  "commands": ["theme"],
+  "fields": [
+    {"key": "theme", "label": "Theme"},
+    {"key": "theme_key", "label": "Theme key"},
+    {"key": "speed", "label": "Flight speed"},
+    {"key": "pulse", "label": "Pulse on the beat"}
+  ]
+}

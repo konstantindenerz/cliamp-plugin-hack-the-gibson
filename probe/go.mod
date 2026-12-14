@@ -1,11 +1,10 @@
-module github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/test/probe
+module github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/probe
 
-go 1.26.11
+go 1.26.12
 
-require (
-	github.com/bjarneo/cliamp v0.0.0
-	github.com/yuin/gopher-lua v1.1.2
-)
+// The probe runs the spectrum analysis of cliamp itself. This is v3.0.0: the
+// module path of cliamp has no /v3, so Go wants the commit.
+require github.com/bjarneo/cliamp v1.63.3-0.20261214174321-5ccd2785f170
 
 require (
 	charm.land/lipgloss/v2 v2.0.6 // indirect
@@ -22,10 +21,6 @@ require (
 	github.com/muesli/cancelreader v0.2.2 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/xo/terminfo v1.0.0 // indirect
-	golang.org/x/sync v0.24.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
 )
-
-// The probe runs the spectrum analysis of cliamp itself. Point this at a
-// checkout that has bjarneo/cliamp#738.
-replace github.com/bjarneo/cliamp => ../../../cliamp-audible-tap
