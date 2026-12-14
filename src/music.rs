@@ -163,7 +163,10 @@ impl State {
         let phase = beats - beats.floor();
         // The phase wraps on a beat. It can also wrap when the tempo was
         // just re-read, so require most of a beat since the last one.
-        if phase < self.beat_phase && self.clock - self.predicted_at > 0.6 * self.beat {
+        // Not in silence: the tempo is trusted for seconds after the sound
+        // has stopped, and the city would go on pulsing.
+        let sound = self.quiet < SILENCE_STOP;
+        if sound && phase < self.beat_phase && self.clock - self.predicted_at > 0.6 * self.beat {
             self.predicted_at = self.clock;
             self.thump(BEAT_THUMP * self.confidence);
         }

@@ -710,6 +710,25 @@ fn pulse_of_the_beat() {
     );
 }
 
+// The tempo is trusted for a few seconds after the music has stopped. The
+// city must not go on pulsing to it.
+#[test]
+fn no_pulse_in_silence() {
+    let mut h = load(json!({}));
+    for i in 0..400 {
+        h.tick(music(128.0, i as f64 * TICK, 1.0), 7, 76, TICK);
+    }
+    for i in 0..200 {
+        h.tick([0.0; BANDS], 7, 76, TICK);
+        let pulse = h.gibson.s.thump;
+        assert!(
+            i < 20 || pulse <= 0.05,
+            "a pulse of {pulse:.2}, {:.2} s into the silence",
+            (i + 1) as f64 * TICK
+        );
+    }
+}
+
 // Lo-fi at 75 BPM should take a block per two beats, not per two eighths,
 // and not get faster over the minutes.
 #[test]
