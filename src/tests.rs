@@ -774,6 +774,41 @@ fn calm_music_flies_slowly() {
     );
 }
 
+// When cliamp doesn't render for a moment, the music plays on. The beats
+// have to be on time right after such a stall.
+#[test]
+fn keeps_the_beat_through_a_stall() {
+    let mut h = load(json!({}));
+    let beat = 60.0 / 128.0;
+    let mut sec = 0.0;
+    while sec < 20.0 {
+        h.tick(music(128.0, sec, 1.0), 7, 76, TICK);
+        sec += TICK;
+    }
+    sec += 0.7;
+    h.host.clock += 0.7;
+    let mut beats = 0;
+    let mut last = h.gibson.s.predicted_at;
+    let end = sec + 4.0;
+    while sec < end {
+        h.tick(music(128.0, sec, 1.0), 7, 76, TICK);
+        let now = h.gibson.s.predicted_at;
+        if now != last {
+            last = now;
+            beats += 1;
+            let off = sec % beat;
+            assert!(
+                off <= 0.1 || off >= beat - 0.1,
+                "a beat {:.2} s after the stall is {:.2} s off",
+                sec - 20.7,
+                off.min(beat - off)
+            );
+        }
+        sec += TICK;
+    }
+    assert!(beats >= 6, "{beats} beats in the 4 s after the stall");
+}
+
 // Music after a silence of a few seconds or after a stop is another track,
 // and its tempo is read like that of the first one. Otherwise lo-fi after
 // techno flies at double tempo until the slow averages have come down.

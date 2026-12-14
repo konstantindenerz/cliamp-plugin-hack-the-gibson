@@ -5,7 +5,7 @@ use cliamp_plugin::Value;
 
 pub const FRAME: f64 = 0.05; // assumed time between two frames when the clock is no help
 const MAX_GAP: f64 = 0.25; // a longer wait than this is a break, not a slow frame
-const MAX_STEPS: usize = 4;
+const MAX_STEPS: usize = 8; // a slow frame is made up for, up to 200 ms
 const DRAW_GAP: f64 = 0.04; // s between two draws while music plays
 
 // cliamp gives a frame 50 ms and closes the plugin if it takes longer. Two
@@ -205,13 +205,18 @@ impl Gibson {
             // The clock of cliamp counts whole milliseconds, so two renders
             // can share one. That is no time, not a break.
             let mut dt = self.last_at.map_or(FRAME, |at| now - at);
+            let mut missed = 0.0;
             if dt < 0.0 || dt > MAX_GAP {
-                dt = FRAME;
                 if self.status == Status::Paused {
                     // cliamp slows its ticks down in a pause, before the
                     // camera has come to rest.
                     self.s.speed = 0.0;
+                } else if self.s.playing && dt > MAX_GAP {
+                    // After a pause nothing was missed: the music stood
+                    // still.
+                    missed = dt - FRAME;
                 }
+                dt = FRAME;
                 self.s.playing = false;
             }
             self.last_at = Some(now);
@@ -227,7 +232,7 @@ impl Gibson {
                     self.s.rest();
                 }
             } else if steps > 0 {
-                self.s.play(bands, steps);
+                self.s.play(bands, steps, missed);
             }
             self.dirty |= steps > 0 && (moving || self.status != Status::Paused);
         }

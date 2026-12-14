@@ -395,8 +395,18 @@ impl State {
     }
 
     // The last tick of a frame gets the bands as cliamp gave them, the ticks
-    // before it get the bands on the way there.
-    pub fn play(&mut self, bands: &[f64; BANDS], steps: usize) {
+    // before it get the bands on the way there. missed is the playback no
+    // frame was rendered for, in seconds.
+    pub fn play(&mut self, bands: &[f64; BANDS], steps: usize, missed: f64) {
+        // The music played on through the gap. The clock and the onset
+        // history skip it too, or the beats are counted from where they were
+        // and the city pulses between them for a few seconds.
+        let skipped = (missed / TICK + 0.5).floor();
+        self.clock += skipped * TICK;
+        for _ in 0..f64::min(skipped, FLUX_LEN as f64) as usize {
+            self.flux_head = (self.flux_head + 1) % FLUX_LEN;
+            self.flux[self.flux_head] = 0.0;
+        }
         if !self.playing {
             // Nothing to ease from after a break.
             self.last_bands = *bands;
