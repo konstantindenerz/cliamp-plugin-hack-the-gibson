@@ -86,10 +86,11 @@ impl Gibson {
             }
         }
 
-        // theme_key = "off" leaves the key unbound.
+        // theme_key = "off" leaves the key unbound. The key is the first
+        // word, so a comment after it is dropped and "ctrl+]" stays whole.
         let key = config.get("theme_key").unwrap_or("ctrl+t");
         let key = key.trim_ascii_start().to_ascii_lowercase();
-        let (key, _) = theme::leading(&key, |c| c.is_ascii_alphanumeric() || "+_-".contains(c));
+        let (key, _) = theme::leading(&key, |c| !c.is_ascii_whitespace());
         if !key.is_empty()
             && key != "off"
             && let Err(err) = host.bind(key, "Next theme")

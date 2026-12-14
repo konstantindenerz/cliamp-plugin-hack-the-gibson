@@ -1325,9 +1325,11 @@ fn theme_key() {
 
     // theme_key sets another key, or none. A key reserved by cliamp stays
     // unbound.
-    let cases: [(&str, &[&str], &[&str]); 5] = [
+    let cases: [(&str, &[&str], &[&str]); 7] = [
         ("ctrl+n", &["ctrl+n"], &[]),
         (" Ctrl+N  # next", &["ctrl+n"], &[]),
+        ("ctrl+]", &["ctrl+]"], &[]),
+        ("alt+. # next", &["alt+."], &[]),
         ("off", &[], &[]),
         ("", &[], &[]),
         ("ctrl+t", &[], &["ctrl+t"]),
