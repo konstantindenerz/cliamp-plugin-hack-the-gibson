@@ -14,6 +14,12 @@ The camera flies low through the streets of an endless city and turns at crossin
 
 The scene is based on my CSS demo [Hack The Gibson](https://codepen.io/konstantindenerz/pen/poYmNxw).
 
+## Requirements
+
+- cliamp 3 or newer, which runs plugins as WebAssembly.
+- A terminal font with the Braille block (U+2800 to U+28FF).
+- A terminal with 24-bit color for the shades. The `terminal` theme gets by with the palette colors.
+
 ## Install
 
 ```sh
@@ -22,7 +28,7 @@ cliamp plugins install konstantindenerz/cliamp-plugin-hack-the-gibson
 
 Start cliamp and press `v` until you get to `Hack the Gibson`, or pick it with `Ctrl+V`. `V` toggles full screen. To start with it, set `visualizer = "Hack the Gibson"` in `config.toml`.
 
-Needs cliamp 3 or newer, which runs plugins as WebAssembly. The command installs `hack-the-gibson.wasm` from this repository, so you don't need Rust. To uninstall:
+The command installs `hack-the-gibson.wasm` from this repository, so you don't need Rust. To uninstall:
 
 ```sh
 cliamp plugins remove hack-the-gibson
@@ -30,7 +36,11 @@ cliamp plugins remove hack-the-gibson
 
 ### cliamp 2
 
-cliamp 2 runs Lua plugins, and there the same command installs `hack-the-gibson.lua`. That is version 0.2.0 of the plugin. It stays in the repository for as long as cliamp 2 is around, but it gets no new features.
+cliamp 2 runs Lua plugins, and there the same command installs `hack-the-gibson.lua`. That is version 0.2.0 of the plugin. It stays in the repository for as long as cliamp 2 is around, but it gets no new features. The tag gets you the same file even once it is gone from the repository:
+
+```sh
+cliamp plugins install konstantindenerz/cliamp-plugin-hack-the-gibson@v0.2.0
+```
 
 cliamp 3 ignores the Lua file. After the update, run the install command again. Your settings and the theme you picked carry over, and you can delete `~/.config/cliamp/plugins/hack-the-gibson.lua`.
 
@@ -94,7 +104,7 @@ drop = "#b75049"  # towers and glass during a drop
 glass = "#50c3bc" # the glass
 ```
 
-Set `back` to your terminal background. Far towers fade into it, and the glass is a background color somewhere between it and the tower color. If it doesn't match, the far towers and the thin glass stand out as dark or bright cells. The shades need a terminal with 24-bit color.
+Set `back` to your terminal background. Far towers fade into it, and the glass is a background color somewhere between it and the tower color. If it doesn't match, the far towers and the thin glass stand out as dark or bright cells.
 
 The `#` of a color may be left out. A color can also be a palette index (0-255) instead of `#rrggbb`. That's what the `terminal` theme uses. Such a color follows your terminal theme, but it can't be shaded: towers are faint in the distance and switch to the bright variant up close (14 for 6), and their glass is a dot pattern.
 
@@ -104,14 +114,13 @@ The `#` of a color may be left out. A color can also be a palette index (0-255) 
 
 - The tempo comes from how the whole spectrum rises and falls, not only from the kicks, so it also works for breakbeats and tracks without drums. The bands can't tell a beat from half or double of it, so the plugin picks the one between 85 and 170 BPM. For calm music (next to nothing above 6 kHz, like lo-fi) it picks the one between 55 and 110 BPM, so lo-fi flies slowly. `speed` scales the flight for all music.
 - Kick, snare and hi-hat are detected from 10 bands at 20 Hz. That's not enough to separate everything: the body of a snare looks like a kick, so a snare also sends a pulse down the street, and a track without a snare still gets a frame of light now and then from whatever else moves in the mids.
-- Your terminal font needs the Braille block (U+2800 to U+28FF).
 - cliamp gives a plugin 50 ms per frame. A full-screen frame at 140x40 takes less than a millisecond on an Apple M-series CPU. If frames get slow anyway, the plugin draws less of the distance to keep up.
 - A low panel only shows the nearby towers. It looks best in full screen.
 - When playback is paused the camera eases to a stop. Silence stops it too.
 
 ## Development
 
-The plugin is a Rust crate that compiles to WebAssembly. Besides Rust you need the cliamp CLI, which puts `plugin.json` and `setup.json` into the `.wasm` file:
+The plugin is a Rust crate that compiles to WebAssembly. Besides Rust you need the CLI of cliamp 3, which puts `plugin.json` and `setup.json` into the `.wasm` file:
 
 ```sh
 make check    # tests, then build hack-the-gibson.wasm and run it in the diagnostic host of cliamp
@@ -136,7 +145,7 @@ go run . ../tests/data/bands    # re-record the bands
 go run . -pcm music bands       # your own music: music/*.f32, mono, 44.1 kHz
 ```
 
-`cargo test report -- --ignored --nocapture` prints how many hits the plugin finds in each track, and `BANDS=probe/bands` points it at your own.
+`ffmpeg -i song.mp3 -ac 1 -ar 44100 -f f32le music/song.f32` makes such a file. `cargo test report -- --ignored --nocapture` prints how many hits the plugin finds in each track, and `BANDS=probe/bands` points it at your own.
 
 After a change that is supposed to alter the picture, `UPDATE=1 cargo test frames` re-records the frame hashes in `tests/data/frames.txt`. The plugin takes sine, exponential and the like from the `libm` crate instead of the system, so the hashes are the same on every CPU and in the Wasm build. `SHOTS=/tmp/shots cargo test shots -- --ignored` writes a few frames as PNGs so you can look at them without cliamp. `THEMES=assets/themes cargo test gallery -- --ignored` regenerates the theme screenshots.
 
