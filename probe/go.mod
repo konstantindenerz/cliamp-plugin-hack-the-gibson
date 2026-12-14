@@ -2,7 +2,9 @@ module github.com/konstantindenerz/cliamp-plugin-hack-the-gibson/probe
 
 go 1.26.12
 
-require github.com/bjarneo/cliamp v0.0.0
+// The probe runs the spectrum analysis of cliamp itself. This is v3.0.0: the
+// module path of cliamp has no /v3, so Go wants the commit.
+require github.com/bjarneo/cliamp v1.63.3-0.20261214174321-5ccd2785f170
 
 require (
 	charm.land/lipgloss/v2 v2.0.6 // indirect
@@ -22,7 +24,3 @@ require (
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 )
-
-// The probe runs the spectrum analysis of cliamp itself. Point this at a
-// checkout of bjarneo/cliamp main.
-replace github.com/bjarneo/cliamp => ../../cliamp

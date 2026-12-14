@@ -1,5 +1,7 @@
 charm.land/lipgloss/v2 v2.0.6 h1:EaGKeuA8FvF+v2BT5VmZd2LoYLaMZJXA5n34th8nCIQ=
 charm.land/lipgloss/v2 v2.0.6/go.mod h1:ipDDJNSGa1hlwDtSfW1s2/xR8Vdhbut4PXh2zEKZd0Q=
+github.com/bjarneo/cliamp v1.63.3-0.20261214174321-5ccd2785f170 h1:TG8R0aLDEBMha8AiNSXl9I+PCS7yQkij7/Gsi8G2JEw=
+github.com/bjarneo/cliamp v1.63.3-0.20261214174321-5ccd2785f170/go.mod h1:uupr1+FYD6IxPEo7MJHiZ04gZJPsmPXEd+7uwqaKWxA=
 github.com/charmbracelet/colorprofile v0.4.3 h1:QPa1IWkYI+AOB+fE+mg/5/4HRMZcaXex9t5KX76i20Q=
 github.com/charmbracelet/colorprofile v0.4.3/go.mod h1:/zT4BhpD5aGFpqQQqw7a+VtHCzu+zrQtt1zhMt9mR4Q=
 github.com/charmbracelet/ultraviolet v0.0.0-20260812204455-68fa937c71be h1:qEvkJy1sjJXP+yf8IH2o13NV+Rh4nIUHjaLNJ+pWxpI=

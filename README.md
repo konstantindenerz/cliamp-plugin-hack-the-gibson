@@ -137,7 +137,7 @@ The tests run the plugin natively against a fake of the cliamp host:
 cargo test
 ```
 
-`tests/data/bands` contains what cliamp's spectrum analysis makes of synthetic drum tracks: the bands for each tick and the times of the drum hits. The tests check that the plugin finds the drums and the tempo in them. `probe` recorded them. It mixes the tracks and runs them through cliamp's analysis. It needs a checkout of cliamp next to this repo (see its `go.mod`):
+`tests/data/bands` contains what cliamp's spectrum analysis makes of synthetic drum tracks: the bands for each tick and the times of the drum hits. The tests check that the plugin finds the drums and the tempo in them. `probe` recorded them. It mixes the tracks and runs them through cliamp's analysis. It takes cliamp as a Go module (see its `go.mod` for the version):
 
 ```sh
 cd probe
