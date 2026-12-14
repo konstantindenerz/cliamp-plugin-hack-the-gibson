@@ -774,6 +774,42 @@ fn calm_music_flies_slowly() {
     );
 }
 
+// Music after a silence of a few seconds or after a stop is another track,
+// and its tempo is read like that of the first one. Otherwise lo-fi after
+// techno flies at double tempo until the slow averages have come down.
+#[test]
+fn new_track() {
+    let (techno, lofi) = (track("techno"), track("lofi"));
+    for (secs, status) in [(4.0, Playing), (1.0, Stopped)] {
+        let mut h = load(json!({}));
+        for i in 0..600 {
+            h.tick(techno.bands[i % techno.bands.len()], 3, 20, TICK);
+        }
+        h.gibson.status = status;
+        for _ in 0..(secs / TICK) as usize {
+            h.tick([0.0; BANDS], 3, 20, TICK);
+        }
+        h.gibson.status = Playing;
+        for i in 0..200 {
+            h.tick(lofi.bands[i % lofi.bands.len()], 3, 20, TICK);
+        }
+        let want = fold(60.0 / lofi.bpm, true);
+        let now = h.flight();
+        assert!(
+            (now.beat - want).abs() <= 0.04 * want && now.confidence >= 0.5,
+            "ten seconds into the lo-fi after {secs} s {}: beat {:.2} s, confidence {:.2}; \
+             want {want:.2} s",
+            if status == Stopped {
+                "stopped"
+            } else {
+                "of silence"
+            },
+            now.beat,
+            now.confidence
+        );
+    }
+}
+
 // After a turn the camera flies straight for a while, however fast the track
 // is.
 #[test]

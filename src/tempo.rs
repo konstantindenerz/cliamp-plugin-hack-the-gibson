@@ -75,6 +75,18 @@ impl State {
         best
     }
 
+    // Forgets the tempo and the mood, so the next track is read like the
+    // first one. Otherwise lo-fi after techno flies at double tempo until
+    // the slow averages have come down, which takes twenty seconds.
+    pub fn forget_tempo(&mut self) {
+        self.flux = [0.0; FLUX_LEN];
+        self.beat = 0.0;
+        self.confidence = 0.0;
+        self.rival = 0.0;
+        self.rival_count = 0;
+        self.avg_all = 0.0; // update_calm starts over
+    }
+
     // Reads the beat from the rises of all bands instead of the kicks alone:
     // a breakbeat has its kicks off the beat and the snare on it. The beat
     // is the lag at which the flux repeats, at its multiples too.

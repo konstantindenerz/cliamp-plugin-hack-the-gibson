@@ -33,6 +33,7 @@ const DROP_FLOOR: f64 = 0.12;
 const DROP_GAP: f64 = 8.0; // s between drops
 const DROP_WARMUP: f64 = 4.0; // s of music before a drop counts
 const SILENCE: f64 = 0.02;
+const NEW_TRACK: f64 = 3.0; // s of silence after which the music counts as another track
 const MUTE: f64 = 0.3; // s without hits after a break, while the bands rise again
 const DROP_RISE: f64 = 0.15;
 const DROP_FADE: f64 = 0.6;
@@ -254,6 +255,9 @@ impl State {
             self.heard = 0.0;
             self.quiet += TICK;
         } else {
+            if self.quiet >= NEW_TRACK {
+                self.forget_tempo();
+            }
             self.quiet = 0.0;
             if self.heard == 0.0 {
                 // A track that starts out of silence is no drop.

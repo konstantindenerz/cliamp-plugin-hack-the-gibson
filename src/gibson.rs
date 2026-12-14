@@ -197,6 +197,7 @@ impl Gibson {
             self.s.speed = 0.0;
             self.s.playing = false;
             self.last_at = None;
+            self.s.quiet = f64::INFINITY; // whatever plays next is another track
         } else if self.status == Status::Paused || self.last_frame != Some(frame) {
             // cliamp also renders between its ticks, on a key press for
             // example. The bands are only new when the frame number is. A
